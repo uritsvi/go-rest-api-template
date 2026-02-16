@@ -19,6 +19,7 @@
 package main
 
 import (
+	"fmt"
 	"os"
 
 	"github.com/gin-gonic/gin"
@@ -49,5 +50,5 @@ func run() error {
 	healthHandler := health.New()
 	health.Register(router, healthHandler)
 
-	return router.Run(":" + cfg.Server.Port)
+	return router.Run(fmt.Sprintf(":%d", cfg.ServerPort))
 }

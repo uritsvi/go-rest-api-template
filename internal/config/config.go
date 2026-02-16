@@ -2,21 +2,16 @@ package config
 
 import (
 	"errors"
-	"os"
+	"go-service-template/internal/utils/env"
 
 	"github.com/joho/godotenv"
 )
 
 var ErrMissingPort = errors.New("missing required config: SERVER_PORT")
 
-// Server holds server-level configuration.
-type Server struct {
-	Port string
-}
-
 // Config is the root configuration struct. It holds server settings and feature configs.
 type Config struct {
-	Server Server
+	ServerPort int
 }
 
 // Load loads configuration from the environment. It loads the .env file first (via godotenv),
@@ -25,10 +20,10 @@ type Config struct {
 func Load() (*Config, error) {
 	_ = godotenv.Load(".env")
 
-	port := os.Getenv("SERVER_PORT")
-	if port == "" {
+	port := env.Int("SERVER_PORT", 8080)
+	if port == 0 {
 		return nil, ErrMissingPort
 	}
 
-	return &Config{Server: Server{Port: port}}, nil
+	return &Config{ServerPort: port}, nil
 }
