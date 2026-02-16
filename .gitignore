@@ -1,46 +1,32 @@
-# Binaries
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
-/bin/
-/dist/
+# Secrets
+.env
 
-# Test binary and cache
+# Go build output
+bin/
+*.exe
 *.test
 *.out
-go.work
-/coverage.html
-/coverage.out
 
-# Go workspace file
-go.work
+# Swagger-generated docs (tracked so project builds without running swag init; uncomment to ignore)
+# docs/
 
-# Dependency directories
-vendor/
-
-# IDE and editors
+# IDE
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
 
+# Cursor plans
+.cursor/plans/
+
 # OS
 .DS_Store
 Thumbs.db
 
-# Environment and secrets
-.env
-.env.local
-.env.*.local
-*.pem
+# Vendor (if used)
+vendor/
 
-# Build and cache
-/build/
-/cache/
-
-# Debug
-__debug_bin
-debug
+# Coverage
+coverage.out
+*.coverprofile
